@@ -529,7 +529,29 @@ function App() {
               </div>
               <button
                 className="add-expense-btn"
-                onClick={() => setShowForm(!showForm)}
+                onClick={() => {
+                  if (showForm) {
+                    setShowForm(false);
+                    setEditingExpense(null);
+                    setName("");
+                    setAmount("");
+                    setCategory("Food");
+                    setExpenseType("Personal");
+                    setPaidBy("Me");
+                    setFriendName("");
+                    setDate(new Date().toISOString().split("T")[0]);
+                  } else {
+                    setEditingExpense(null);
+                    setName("");
+                    setAmount("");
+                    setCategory("Food");
+                    setExpenseType("Personal");
+                    setPaidBy("Me");
+                    setFriendName("");
+                    setDate(new Date().toISOString().split("T")[0]);
+                    setShowForm(true);
+                  }
+                }}
               >
                 {showForm ? "Cancel" : "+ Add Expense"}
               </button>
